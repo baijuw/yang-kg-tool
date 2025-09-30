@@ -38,7 +38,7 @@ uv run yang-kg --help
 **To scan, parse, generate ontology, and load into Neo4j in a single operation:**
 
 ```bash
-# Full workflow: scan ’ parse ’ generate ’ load
+# Full workflow: scan -> parse -> generate -> load
 uv run yang-kg ontology /root/nmop/models \
   --output /tmp/full-ontology.ttl \
   --combine \
@@ -133,7 +133,7 @@ uv run yang-kg validate /path/to/yang/files --verbose
 **Example:**
 ```bash
 uv run yang-kg validate /root/nmop/models/ietf/ietf-interfaces.yang
-#  Valid: ietf-interfaces@2014-05-08
+#  Valid: ietf-interfaces@2014-05-08
 ```
 
 ### 3. Information Commands
@@ -168,9 +168,9 @@ uv run yang-kg info /root/nmop/models/ietf/ietf-datastores@2018-02-14.yang
 # Namespace: urn:ietf:params:xml:ns:yang:ietf-datastores
 # Identities: 8
 #   - datastore (base identity)
-#   - conventional ’ datastore
-#   - running ’ conventional
-#   - candidate ’ conventional
+#   - conventional -> datastore
+#   - running -> conventional
+#   - candidate -> conventional
 #   ...
 ```
 
@@ -217,7 +217,7 @@ uv run yang-kg ontology /root/nmop/models --output /tmp/full-ontology.ttl --comb
 # Parsing YANG files...
 # Successfully parsed 488 module(s)
 # Generating SKOS ontology...
-#  Ontology exported (18827 triples)
+#  Ontology exported (18827 triples)
 # Generated from 488 modules with 1981 identities
 ```
 
@@ -265,7 +265,7 @@ uv run yang-kg load-neo4j /tmp/full-ontology.ttl --clear
 # Creating constraints...
 # Clearing database...
 # Loading graph into Neo4j...
-#  Successfully loaded into Neo4j!
+#  Successfully loaded into Neo4j!
 # Nodes created: 2469 (488 ConceptSchemes, 1981 Concepts)
 # Relationships created: 5527
 ```
@@ -446,50 +446,50 @@ uv run yang-kg query-neo4j "MATCH (s:ConceptScheme) RETURN s" --format json > mo
 
 ### Relationship Types
 
-- `BROADER`: Hierarchical parent relationship (child ’ parent)
-- `NARROWER`: Hierarchical child relationship (parent ’ child)
-- `IN_SCHEME`: Concept belongs to ConceptScheme (concept ’ scheme)
+- `BROADER`: Hierarchical parent relationship (child -> parent)
+- `NARROWER`: Hierarchical child relationship (parent -> child)
+- `IN_SCHEME`: Concept belongs to ConceptScheme (concept -> scheme)
 - `RELATED`: Related concepts (non-hierarchical)
 
 ### Example Graph Structure
 
 ```
 (ConceptScheme: ietf-datastores)
-  ‘ IN_SCHEME
+  <- IN_SCHEME
 (Concept: datastore)
-  ‘ BROADER
-(Concept: conventional)   BROADER  > (Concept: datastore)
-  ‘ BROADER
-(Concept: running)   BROADER  > (Concept: conventional)
+  <- BROADER
+(Concept: conventional) BROADER> (Concept: datastore)
+  <- BROADER
+(Concept: running) BROADER> (Concept: conventional)
 ```
 
 ## Project Structure
 
 ```
 yang-kg-tool/
-   README.md                    # This file
-   pyproject.toml               # Project configuration
-   .python-version              # Python version (3.10)
-   yang_kg/                     # Main package
-      __init__.py
-      scanner.py               # YANG file discovery
-      parser.py                # YANG parsing with pyang
-      cli.py                   # Command-line interface
-      ontology/
-         skos_generator.py   # SKOS ontology generation
-      mapping/
-         uri_generator.py    # URI generation for entities
-      kg/
-          neo4j_loader.py      # Neo4j graph database loader
-   tests/                       # Test suite
-      test_scanner.py          # Scanner tests
-      test_parser.py           # Parser tests
-      test_cli.py              # CLI tests
-      test_ontology.py         # Ontology generation tests
-      test_neo4j.py            # Neo4j integration tests
-   PHASE1_COMPLETE.md           # Phase 1 documentation
-   PHASE2_COMPLETE.md           # Phase 2 documentation
-   PHASE3_COMPLETE.md           # Phase 3 documentation
+ README.md                    # This file
+ pyproject.toml               # Project configuration
+ .python-version              # Python version (3.10)
+ yang_kg/                     # Main package
+    __init__.py
+    scanner.py               # YANG file discovery
+    parser.py                # YANG parsing with pyang
+    cli.py                   # Command-line interface
+    ontology/
+       skos_generator.py   # SKOS ontology generation
+    mapping/
+       uri_generator.py    # URI generation for entities
+    kg/
+        neo4j_loader.py      # Neo4j graph database loader
+ tests/                       # Test suite
+    test_scanner.py          # Scanner tests
+    test_parser.py           # Parser tests
+    test_cli.py              # CLI tests
+    test_ontology.py         # Ontology generation tests
+    test_neo4j.py            # Neo4j integration tests
+ PHASE1_COMPLETE.md           # Phase 1 documentation
+ PHASE2_COMPLETE.md           # Phase 2 documentation
+ PHASE3_COMPLETE.md           # Phase 3 documentation
 ```
 
 ## Development
@@ -594,8 +594,8 @@ uv run yang-kg ontology /root/nmop/models/openconfig --output openconfig.ttl --c
 
 - **Scanning**: ~500 files in <1 second
 - **Parsing**: ~500 modules in ~20 seconds
-- **Ontology Generation**: ~500 modules ’ 18,000 triples in ~5 seconds
-- **Neo4j Loading**: ~18,000 triples ’ 2,500 nodes + 5,500 relationships in ~25 seconds
+- **Ontology Generation**: ~500 modules -> 18,000 triples in ~5 seconds
+- **Neo4j Loading**: ~18,000 triples -> 2,500 nodes + 5,500 relationships in ~25 seconds
 
 Total workflow: **~50 seconds for 488 YANG modules**
 
