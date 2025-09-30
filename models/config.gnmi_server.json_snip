@@ -1,0 +1,12 @@
+    "srl_nokia-grpc:grpc-server": [
+      {
+        "name": "mgmt",
+        "admin-state": "enable",
+        "default-tls-profile": true,
+        @GRPC_SERVER_MGMT_NET_INST@
+        "services": [
+          "srl_nokia-grpc:gnmi",
+          "srl_nokia-grpc:gnsi"
+        ]
+      }
+    ],
