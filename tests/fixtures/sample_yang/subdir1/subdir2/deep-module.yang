@@ -1,0 +1,16 @@
+module deep-module {
+  yang-version 1.1;
+  namespace "urn:test:deep";
+  prefix "deep";
+
+  revision 2024-01-01 {
+    description "Deep nested module";
+  }
+
+  list deep-list {
+    key "name";
+    leaf name {
+      type string;
+    }
+  }
+}

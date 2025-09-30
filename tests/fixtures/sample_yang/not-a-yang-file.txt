@@ -1,0 +1,2 @@
+This is not a YANG file.
+It should be ignored by the scanner.

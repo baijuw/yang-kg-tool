@@ -1,0 +1,15 @@
+module nested-module {
+  yang-version 1.1;
+  namespace "urn:test:nested";
+  prefix "nested";
+
+  revision 2024-01-01 {
+    description "Nested module for testing";
+  }
+
+  container nested-container {
+    leaf nested-leaf {
+      type uint32;
+    }
+  }
+}
